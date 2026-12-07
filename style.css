@@ -1,0 +1,268 @@
+:root {
+  color-scheme: light;
+  --columbia-blue: #b9d9eb;
+  --navy: #12324a;
+  --blue: #1d5276;
+  --ink: #223747;
+  --muted: #465e70;
+  --page: #f4f8fb;
+  --paper: #ffffff;
+  --border: #cedde7;
+  --focus: #005a91;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--page);
+  color: var(--ink);
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  font-size: 1rem;
+  line-height: 1.65;
+}
+
+a {
+  color: var(--blue);
+  text-underline-offset: 0.2em;
+}
+
+a:hover {
+  text-decoration-thickness: 0.15em;
+}
+
+a:focus-visible,
+main:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 4px;
+}
+
+.wrap {
+  width: min(68rem, calc(100% - 2rem));
+  margin-inline: auto;
+}
+
+.skip-link {
+  position: absolute;
+  z-index: 2;
+  inset-block-start: 0.5rem;
+  inset-inline-start: 0.5rem;
+  transform: translateY(-200%);
+  padding: 0.5rem 0.8rem;
+  background: var(--paper);
+}
+
+.skip-link:focus {
+  transform: translateY(0);
+}
+
+.site-header {
+  background: var(--paper);
+  border-bottom: 1px solid var(--border);
+}
+
+.header-inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.2rem 1rem;
+  padding-block: 0.5rem;
+}
+
+.name-link,
+nav a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  text-decoration: none;
+}
+
+.name-link {
+  color: var(--navy);
+  font-weight: 750;
+}
+
+nav ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 0.9rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+nav a {
+  font-size: 0.95rem;
+  font-weight: 650;
+}
+
+.name-link:hover,
+nav a:hover {
+  text-decoration: underline;
+}
+
+.hero {
+  padding-block: clamp(2.75rem, 8vw, 6rem);
+  background: var(--columbia-blue);
+  color: var(--navy);
+}
+
+h1,
+h2,
+h3,
+h4,
+p,
+dl,
+dd {
+  margin: 0;
+}
+
+h1,
+h2,
+h3,
+h4,
+dt {
+  color: var(--navy);
+  line-height: 1.2;
+}
+
+h1 {
+  font-size: clamp(3rem, 8vw, 5.5rem);
+  letter-spacing: -0.055em;
+}
+
+.subtitle {
+  margin-top: 0.6rem;
+  font-size: clamp(1.15rem, 3vw, 1.55rem);
+  font-weight: 650;
+}
+
+.intro {
+  max-width: 62ch;
+  margin-top: 1rem;
+  font-size: 1.07rem;
+}
+
+.button {
+  display: inline-block;
+  margin-top: 1.4rem;
+  padding: 0.65rem 1rem;
+  border-radius: 0.5rem;
+  background: var(--navy);
+  color: var(--paper);
+  font-weight: 650;
+  text-decoration: none;
+}
+
+.button:hover {
+  background: var(--blue);
+  text-decoration: underline;
+}
+
+.sections {
+  padding-block: clamp(2.25rem, 5vw, 4rem);
+}
+
+.sections > section + section {
+  margin-top: clamp(2.5rem, 6vw, 4.5rem);
+}
+
+h2 {
+  margin-bottom: 1rem;
+  font-size: clamp(1.65rem, 4vw, 2.2rem);
+  letter-spacing: -0.025em;
+}
+
+h3 {
+  font-size: 1.2rem;
+}
+
+h4,
+dt {
+  font-size: 1.05rem;
+  font-weight: 750;
+}
+
+.card {
+  min-width: 0;
+  padding: clamp(1rem, 3vw, 1.6rem);
+  border: 1px solid var(--border);
+  border-radius: 0.75rem;
+  background: var(--paper);
+  overflow-wrap: anywhere;
+}
+
+.employer {
+  border-inline-start: 0.3rem solid var(--columbia-blue);
+}
+
+.employer + .employer {
+  margin-top: 0.85rem;
+}
+
+.entry-heading {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.3rem 1rem;
+}
+
+.dates {
+  color: var(--muted);
+  font-size: 0.9rem;
+  font-weight: 650;
+  font-variant-numeric: tabular-nums;
+}
+
+.role {
+  margin-top: 1.15rem;
+  padding-top: 1.15rem;
+  border-top: 1px solid var(--border);
+}
+
+.context {
+  margin-top: 0.35rem;
+  color: var(--blue);
+  font-weight: 650;
+}
+
+.context + p,
+dd {
+  margin-top: 0.45rem;
+}
+
+.details {
+  margin: 0.6rem 0 0;
+  padding-inline-start: 1.25rem;
+}
+
+.details li + li {
+  margin-top: 0.3rem;
+}
+
+.details li::marker {
+  color: var(--blue);
+}
+
+.tile-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.85rem;
+}
+
+@media (max-width: 42rem) {
+  .tile-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 32rem) {
+  .header-inner {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
